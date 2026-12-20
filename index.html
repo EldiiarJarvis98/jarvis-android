@@ -1,75 +1,58 @@
 <!doctype html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09070d">
-<link rel="manifest" href="manifest.webmanifest">
-<title>J.A.R.V.I.S. — Personal Assistant</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07040a">
+<title>JARVIS</title>
 <style>
-:root{color-scheme:dark;--bg:#09070d;--panel:#15111c;--red:#ff3b42;--muted:#a99eae;--line:#352330}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 22%,#35131e 0,#110b14 38%,var(--bg) 75%);color:#fff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.app{max-width:620px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 12px;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;letter-spacing:.18em}.brand span{color:var(--red)}.status{font-size:12px;color:#9ce6b0}
-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 0 12px}
-.orb{width:184px;height:184px;border-radius:50%;display:grid;place-items:center;position:relative;margin:12px 0 20px;background:radial-gradient(circle,#ffb4a2 0 3%,#ff343c 9%,#8b172c 28%,#210c1b 58%,#100b14 70%);box-shadow:0 0 25px #ff263b66,0 0 75px #ff263b33,inset 0 0 24px #ff7b6b88;animation:pulse 3s infinite}
-.orb:before,.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #ff465855;border-radius:50%}.orb:after{inset:-22px;border-color:#ff465822}
-.orb.listening{animation:listen .8s infinite alternate}
-@keyframes pulse{50%{filter:brightness(1.2);box-shadow:0 0 38px #ff263b88,0 0 95px #ff263b44}}
-@keyframes listen{to{transform:scale(1.07);filter:brightness(1.5)}}
-h1{font-size:24px;letter-spacing:.2em;margin:0}.sub{color:var(--muted);font-size:12px;letter-spacing:.18em;margin-top:6px}
-.statusline{color:#e9c4c8;font-size:13px;margin:18px 0 10px;min-height:20px}
-.chat{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:12px;max-height:34vh;overflow:auto;padding:4px}
-.msg{padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:#17111b;max-width:88%;line-height:1.4;overflow-wrap:anywhere}
-.msg.user{align-self:flex-end;background:#35151f;border-color:#70303b}.msg.ai{align-self:flex-start}
-.controls{width:100%;display:flex;gap:9px;margin-top:14px}
-input{min-width:0;flex:1;background:#17111b;border:1px solid #49303b;border-radius:14px;padding:14px;color:white;font-size:16px;outline:none}
-button{border:1px solid #71303b;background:#29121b;color:white;border-radius:14px;padding:12px 15px;font-weight:650}
-button:active{transform:scale(.97)}.send{background:var(--red);border-color:var(--red);color:#17070a}
-.microw{display:flex;gap:10px;width:100%;margin-top:10px}.mic{flex:1;background:linear-gradient(135deg,#e72d3c,#8f172a);border:0;padding:16px}.secondary{flex:1}
-footer{color:#817684;font-size:11px;text-align:center;padding:16px 4px 22px;line-height:1.5}
-</style>
-</head>
-<body>
-<div class="app">
-<header><div class="brand">J.A.R.V.I.S.<span> / AI</span></div><div class="status" id="status">● ГОТОВ</div></header>
-<main>
-<div class="orb" id="orb" aria-label="JARVIS"></div>
-<h1>JARVIS</h1><div class="sub">PERSONAL ASSISTANT</div>
-<div class="statusline" id="hint">Слушаю ваши команды</div>
-<div class="chat" id="chat" aria-live="polite">
-<div class="msg ai">Здравствуйте. Я JARVIS. Пока я работаю в демонстрационном режиме. Напишите сообщение или нажмите «Говорить».</div>
-</div>
-<div class="controls"><input id="prompt" placeholder="Напишите команду…" autocomplete="off"><button class="send" id="send">➤</button></div>
-<div class="microw"><button class="mic" id="mic">🎙 ГОВОРИТЬ</button><button class="secondary" id="stop">■ Остановить голос</button></div>
-</main>
-<footer>Прототип 1.0 · Голосовые функции требуют поддержки браузера и разрешения микрофона.<br>Настоящий ИИ подключим на следующем этапе.</footer>
-</div>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#2a0b14,#07040a 70%);color:#f2e9ee;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px}
+header{width:100%;max-width:480px;display:flex;justify-content:space-between;border-bottom:1px solid #3a1a24;padding-bottom:12px;letter-spacing:4px}
+#st{color:#6fdc8c;font-size:14px;letter-spacing:1px}
+.orb{width:220px;height:220px;border-radius:50%;margin:36px 0 20px;background:radial-gradient(circle,#ff3b4e 0,#8a1a30 35%,#12080f 70%);box-shadow:0 0 60px #ff3b4e55}
+.orb.on{animation:p 1s infinite alternate}
+@keyframes p{to{transform:scale(1.08);box-shadow:0 0 90px #ff3b4e}}
+h1{margin:0;letter-spacing:10px;font-weight:400}
+small{letter-spacing:5px;color:#a89aa2}
+#box{width:100%;max-width:480px;margin:24px 0 12px;padding:16px;border:1px solid #3a1a24;border-radius:20px;background:#140c14;min-height:90px;white-space:pre-wrap}
+.row{width:100%;max-width:480px;display:flex;gap:10px;margin-bottom:10px}
+input{flex:1;padding:14px;border-radius:16px;border:1px solid #3a1a24;background:#140c14;color:#fff;font-size:16px}
+button{border:0;border-radius:16px;padding:14px;font-size:16px;color:#fff}
+#go{background:#ff3b4e;width:56px}
+#mic{flex:1.2;background:linear-gradient(#d9283c,#a3162b)}
+#stop{flex:1;background:#2a121c;border:1px solid #5a2535}
+</style></head><body>
+<header><span>J.A.R.V.I.S. / AI</span><span id="st">● ГОТОВ</span></header>
+<div class="orb" id="orb"></div>
+<h1>JARVIS</h1><small>PERSONAL ASSISTANT</small>
+<div id="box">Здравствуйте. Я JARVIS. Напишите сообщение или нажмите «Говорить».</div>
+<div class="row"><input id="t" placeholder="Напишите команду…"><button id="go">➤</button></div>
+<div class="row"><button id="mic">🎙 ГОВОРИТЬ</button><button id="stop">■ Остановить голос</button></div>
 <script>
-const $=id=>document.getElementById(id), chat=$('chat');
-function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
-function speak(text){if(!('speechSynthesis' in window)){ $('hint').textContent='Озвучивание не поддерживается этим браузером';return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=1; speechSynthesis.speak(u)}
-function reply(text){const t=text.toLowerCase();let answer;
- if(/привет|здравствуй|добрый день/.test(t)) answer='Здравствуйте! JARVIS на связи. Чем могу помочь?';
- else if(/как дела|как ты/.test(t)) answer='Работаю штатно. Готов принимать команды.';
- else if(/время|который час/.test(t)) answer='Сейчас '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'.';
- else if(/дата|какое сегодня число/.test(t)) answer='Сегодня '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'.';
- else if(/помощь|что умеешь/.test(t)) answer='В демо-версии я могу поздороваться, назвать дату и время. На следующем этапе подключим настоящую ИИ-модель и дополнительные команды.';
- else answer='Команду получил: «'+text+'». Пока подключён демонстрационный режим. На следующем этапе добавим ИИ-мозг, чтобы я мог отвечать на произвольные вопросы.';
- add(answer,'ai');speak(answer)}
-function send(){const v=$('prompt').value.trim();if(!v)return;$('prompt').value='';add(v,'user');reply(v)}
-$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-$('stop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('hint').textContent='Голос остановлен'};
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition;
-if(SR){recognition=new SR();recognition.lang='ru-RU';recognition.interimResults=false;recognition.maxAlternatives=1;
- recognition.onstart=()=>{$('orb').classList.add('listening');$('status').textContent='● СЛУШАЮ';$('hint').textContent='Говорите…'};
- recognition.onend=()=>{$('orb').classList.remove('listening');$('status').textContent='● ГОТОВ'};
- recognition.onerror=e=>{$('hint').textContent='Ошибка микрофона: '+e.error+'. Проверьте разрешение.'};
- recognition.onresult=e=>{const text=e.results[0][0].transcript;$('prompt').value=text;send()};
- $('mic').onclick=()=>{try{recognition.start()}catch(e){$('hint').textContent='Распознавание уже запущено'}};
-}else{$('mic').onclick=()=>{$('hint').textContent='Распознавание речи не поддерживается. Откройте сайт в Chrome на Android.'}}
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+var API="https://jarvis-ai.original4698.workers.dev/";
+var $=function(i){return document.getElementById(i)};
+function setSt(s,on){$("st").textContent="● "+s;$("orb").className="orb"+(on?" on":"");}
+function speak(s){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(s);u.lang="ru-RU";u.onstart=function(){setSt("ГОВОРЮ",true)};u.onend=function(){setSt("ГОТОВ",false)};speechSynthesis.speak(u);}catch(e){}}
+async function send(text){
+  text=(text||"").trim();if(!text)return;
+  $("t").value="";$("box").textContent="…";setSt("ДУМАЮ",true);
+  try{
+    var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});
+    var d=await r.json();
+    if(d.reply){$("box").textContent=d.reply;speak(d.reply);}
+    else{$("box").textContent="Ошибка: "+(d.error||"неизвестно");setSt("ГОТОВ",false);}
+  }catch(e){$("box").textContent="Нет связи с сервером";setSt("ГОТОВ",false);}
+}
+$("go").onclick=function(){send($("t").value)};
+$("t").onkeydown=function(e){if(e.key==="Enter")send($("t").value)};
+$("stop").onclick=function(){speechSynthesis.cancel();setSt("ГОТОВ",false)};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("mic").onclick=function(){
+  if(!SR){$("box").textContent="Голосовой ввод не поддерживается в этом браузере";return;}
+  var rec=new SR();rec.lang="ru-RU";
+  rec.onstart=function(){setSt("СЛУШАЮ",true)};
+  rec.onerror=function(){setSt("ГОТОВ",false)};
+  rec.onresult=function(e){send(e.results[0][0].transcript)};
+  rec.start();
+};
+</script></body></html>
